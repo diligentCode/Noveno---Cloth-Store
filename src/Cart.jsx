@@ -1,8 +1,11 @@
 import "./Cart.css";
 import { useOutletContext } from "react-router";
+
 export default function Cart() {
-  const [products, , cartList] = useOutletContext();
+  const [products, handleCartButton, cartList, handleDecrease, handleRemove] =
+    useOutletContext();
   let sum = 0;
+
   return (
     <>
       <h1 className="cartHeader">Your Shopping Bag</h1>
@@ -13,18 +16,50 @@ export default function Cart() {
             sum = sum + p.price * item.quantity;
             return (
               <div className="cartCard" key={p.id}>
-                <p>{p.title}</p>
-                <p>{p.name}</p>
-                <p>{p.price}</p>
-                <p>{item.quantity}</p>
-                <p>Total Price : {p.price * item.quantity}</p>
+                <img className="cartThumb" src={p.image} alt={p.title} />
+                <div className="cartDetails">
+                  <p className="cartTitle">{p.title}</p>
+                  <p className="cartPrice">₹{p.price.toFixed(2)}</p>
+                  <div className="cartActions">
+                    <div className="qtyBox">
+                      <button
+                        type="button"
+                        onClick={() => handleDecrease(p.id)}
+                        aria-label="Decrease quantity"
+                      >
+                        −
+                      </button>
+                      <span>{item.quantity}</span>
+                      <button
+                        type="button"
+                        onClick={() => handleCartButton(p.id)}
+                        aria-label="Increase quantity"
+                      >
+                        +
+                      </button>
+                    </div>
+                    <button
+                      type="button"
+                      className="removeBtn"
+                      onClick={() => handleRemove(p.id)}
+                    >
+                      Remove
+                    </button>
+                  </div>
+                </div>
+                <p className="itemTotal">
+                  ₹{(p.price * item.quantity).toFixed(2)}
+                </p>
               </div>
             );
           })
         ) : (
-          <></>
+          <p className="cartEmpty">Your bag is empty.</p>
         )}
-        <p className="grandTotal"> Grand Total : {sum}</p>
+        <p className="grandTotal">
+          <span>Grand Total</span>
+          <span>₹{sum.toFixed(2)}</span>
+        </p>
       </div>
     </>
   );
